@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ Niệm 1 Năm Yêu Nhau</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pattaya&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-color: #ff4d6d; --secondary-color: #ff85a1; --bg-color: #fff0f3; --font-main: 'Pattaya', sans-serif; --font-love: 'Dancing Script', cursive; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: var(--font-main); background-color: var(--bg-color); }
+
+        /* Màn hình 1 */
+        #intro-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; cursor: pointer; }
+        .heart-container { position: relative; width: 300px; height: 300px; animation: heartbeat 1.2s infinite; }
+        .small-heart { position: absolute; color: var(--primary-color); font-size: 15px; }
+        @keyframes heartbeat { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        .intro-text { margin-top: 180px; color: var(--primary-color); font-family: var(--font-love); font-size: 1.8rem; background: white; padding: 12px 30px; border-radius: 50px; box-shadow: 0 10px 20px rgba(255, 77, 109, 0.2); z-index: 10; }
+
+        /* Mật khẩu */
+        #password-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 100; }
+        .password-box { background: white; padding: 40px; border-radius: 20px; text-align: center; }
+        input { padding: 12px; margin: 15px 0; border: 2px solid var(--secondary-color); border-radius: 10px; text-align: center; outline: none; font-size: 1.1rem; width: 200px; }
+        button { padding: 10px 30px; background: var(--primary-color); color: white; border: none; border-radius: 10px; cursor: pointer; font-family: var(--font-main); }
+
+        /* Nội dung chính */
+        #main-content { display: none; padding: 20px; text-align: center; height: 100vh; overflow-y: auto; position: relative; z-index: 10; }
+        .letters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1000px; margin: 40px auto; padding-bottom: 50px; }
+        .envelope { background: #f8ad9d; height: 180px; border-radius: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px solid #ff4d6d; transition: 0.3s; position: relative; }
+        .envelope::before { content: "📩"; font-size: 50px; }
+        .envelope.open { background: white; height: auto; padding: 25px; cursor: default; }
+        .envelope.open::before { display: none; }
+        .letter-text { display: none; color: #444; font-size: 1.15rem; line-height: 1.6; animation: fadeIn 0.8s forwards; }
+        .envelope.open .letter-text { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hiệu ứng pháo hoa trái tim */
+        canvas#fireworks { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
+
+        /* Mèo & Tim bay */
+        .cat-gif { position: fixed; width: 120px; z-index: 5; pointer-events: none; }
+        .floating-heart { position: fixed; color: red; pointer-events: none; animation: floatUp 3s linear forwards; z-index: 6; }
+        @keyframes floatUp { to { transform: translateY(-110vh); opacity: 0; } }
+
+        #music-btn { position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: var(--primary-color); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; display: none; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks"></canvas>
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/u6v2re.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-btn" onclick="toggleMusic()">🎵</button>
+
+    <div id="intro-screen" onclick="showPasswordPrompt()">
+        <div class="heart-container" id="big-heart"></div>
+        <div class="intro-text">Chạm vào trái tim này đi... ❤️</div>
+    </div>
+
+    <div id="password-overlay">
+        <div class="password-box">
+            <h3 style="font-family: var(--font-love); color: var(--primary-color); font-size: 2rem;">Mật khẩu kỷ niệm</h3>
+            <p>(31032308)</p>
+            <input type="password" id="pw-input" placeholder="Nhập vào đây nè...">
+            <br>
+            <button onclick="checkPassword()">Xác nhận</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <h1 style="font-family: var(--font-love); color: var(--primary-color); font-size: 3.5rem;"> Chúc mừng ngày lễ tình nhân 14/2 và kỉ niệm 1 năm yêu nhau ❤️</h1>
+        <p style="color: #ff4d6d; font-size: 1.3rem; margin-bottom: 30px;">(Em hãy bấm vào từng phong bì để xem điều anh muốn nói nhé)</p>
+        
+        <div class="letters-grid">
+            <div class="envelope" onclick="this.classList.add('open')">
+                <div class="letter-text"><b style="color: var(--primary-color);">Thư số 1:</b><br>Cảm ơn em đã đến bên anh và còn ở lại.</div>
+            </div>
+            <div class="envelope" onclick="this.classList.add('open')">
+                <div class="letter-text"><b style="color: var(--primary-color);">Thư số 2:</b><br>Nhân kỉ niệm một năm anh chúc em ngày càng tiến bộ và rực rỡ hơn nữa nha.</div>
+            </div>
+            <div class="envelope" onclick="this.classList.add('open')">
+                <div class="letter-text"><b style="color: var(--primary-color);">Thư số 3:</b><br>Anh yêu em nhiều lắm. ❤️</div>
+            </div>
+            <div class="envelope" onclick="this.classList.add('open')">
+                <div class="letter-text"><b style="color: var(--primary-color);">Thư số 4:</b><br>Chúng ta đã cùng nhau trải qua vui buồn, nhưng thay vì chia tay, chúng ta chọn ở lại. Tui yêu điều đó!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tạo hình trái tim lớn
+        function createHeart() {
+            const container = document.getElementById('big-heart');
+            for (let i = 0; i < 60; i++) {
+                const t = i * (Math.PI * 2) / 60;
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                const heart = document.createElement('div');
+                heart.className = 'small-heart'; heart.innerHTML = '❤️';
+                heart.style.left = (x * 10 + 150) + 'px'; heart.style.top = (y * 10 + 150) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createHeart();
+
+        function showPasswordPrompt() { document.getElementById('password-overlay').style.display = 'flex'; }
+
+        function checkPassword() {
+            const pass = document.getElementById('pw-input').value;
+            if (pass === '31032308') {
+                document.getElementById('password-overlay').style.display = 'none';
+                document.getElementById('intro-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('music-btn').style.display = 'block';
+                
+                startFireworks(); // Bắn pháo hoa
+                document.getElementById('bg-music').play();
+                setInterval(spawnCat, 2000);
+                setInterval(spawnHeart, 300);
+            } else { alert('Sai mật khẩu rồi công chúa ơi!'); }
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            music.paused ? music.play() : music.pause();
+        }
+
+        // Hiệu ứng pháo hoa trái tim
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        function startFireworks() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let particles = [];
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.5) * 10,
+                    size: Math.random() * 5 + 2,
+                    color: `hsl(${Math.random() * 360}, 100%, 50%)`
+                });
+            }
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => {
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.1;
+                    ctx.fillStyle = p.color;
+                    ctx.font = "20px Arial";
+                    ctx.fillText("❤️", p.x, p.y);
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+            setTimeout(() => { canvas.style.display = 'none'; }, 3000);
+        }
+
+        function spawnCat() {
+            const cat = document.createElement('img');
+            cat.src = 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJwamNreXJ5Yng0Z3R4cnB6eXJ5Yng0Z3R4cnB6eXJ5Yng0Z3R4cnB6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/MDJ9IbxxvDUQM/giphy.gif';
+            cat.className = 'cat-gif'; cat.style.left = Math.random() * 80 + 'vw'; cat.style.top = Math.random() * 70 + 'vh';
+            document.body.appendChild(cat); setTimeout(() => cat.remove(), 4000);
+        }
+
+        function spawnHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart'; heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw'; heart.style.bottom = '0';
+            document.body.appendChild(heart); setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
